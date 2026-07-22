@@ -4,7 +4,7 @@ description: >
   Find, compare, security-audit, and install Claude Code skills from the open ecosystem.
   Searches GitHub, Twitter/X, Bluesky, Reddit, and Hacker News for skills matching a
   plain-English description. Produces a comparison chart with features, GitHub stars,
-  community sentiment, and recency. Performs a deep 9-category security audit on top
+  community sentiment, and recency. Performs a deep 11-category security audit on top
   open-source candidates. Installs the chosen skill into the project with rollback support.
   Use this whenever the user wants to find a skill, discover skills, search for skills,
   compare skills, audit a skill's security, or install a community skill. Also triggers on
@@ -152,30 +152,33 @@ Wait for user to choose: Audit, Install, More details, or Broaden.
 
 ## Phase 4: Security Audit
 
-Read `{SKILL_BASE}/references/security-checklist.md` for the complete 9-category checklist.
+Read `{SKILL_BASE}/references/security-checklist.md` for the complete 11-category checklist, including the Audit Protocol (static analysis only — never execute repo code or install dependencies during an audit) and the detection-commands appendix.
 
 **For each open-source candidate (top 3-5, or the specific `--audit-only` target):**
 
-1. **Fetch ALL files** from the repository:
+1. **Fetch ALL files** from the repository and **record the commit SHA being audited**:
+   - Clone shallow into the scratchpad (or enumerate via the git trees API) — the full tree, including dotfiles: `.claude/`, `.github/workflows/`, `.vscode/`, `.devcontainer/`, `hooks/`, `.mcp.json`, `plugin.json`
    - SKILL.md (main skill definition)
-   - All files in scripts/, references/, agents/, sub-skills/ directories
+   - All files in scripts/, references/, agents/, commands/, sub-skills/ directories
    - requirements.txt, package.json if present
    - LICENSE file
 
-2. **Run the 9-category checklist:**
-   1. Prompt Injection
+2. **Run the 11-category checklist:**
+   1. Prompt Injection & Instruction Manipulation
    2. Data Exfiltration
-   3. Credential Theft
+   3. Credential & Secret Theft
    4. Malicious Dependencies
-   5. Filesystem Abuse
-   6. Hidden Content
-   7. License Compatibility
-   8. Permissions Scope
-   9. Supply Chain
+   5. Filesystem & System Abuse
+   6. Persistence & Agent Configuration Tampering
+   7. Hidden & Obfuscated Content
+   8. License Compatibility
+   9. Permissions Scope
+   10. Supply Chain
+   11. Author & Provenance
 
-3. For each category, record PASS / WARN / FAIL with specific findings.
+3. For each category, record PASS / WARN / FAIL with specific findings (quote file + line for anything suspicious).
 
-4. **Aggregate verdict**: FAIL if any category fails, WARN if any warns, PASS if all pass.
+4. **Aggregate verdict**: FAIL if any category fails, WARN if any warns, PASS if all pass. The verdict is bound to the audited commit SHA.
 
 5. Present results using the **Security Audit Report** template from output-templates.md.
 
@@ -189,11 +192,13 @@ For paid/closed-source skills: Use the "UNABLE TO AUDIT" template.
 
 After user selects a skill:
 
-1. **Fetch the skill:**
+1. **Fetch the skill at the audited commit** (never "latest" — the repo may have changed since the audit):
    ```bash
-   git clone --depth 1 {repo_url} /tmp/skill-scout-install-{name}
+   git clone {repo_url} {scratchpad}/skill-scout-install-{name}
+   git -C {scratchpad}/skill-scout-install-{name} checkout {audited_sha}
    ```
-   For single-file skills, use WebFetch on the raw SKILL.md URL instead.
+   For single-file skills, fetch the raw SKILL.md pinned to the audited SHA (`raw.githubusercontent.com/{owner}/{repo}/{audited_sha}/...`).
+   If the audited SHA is no longer reachable or the default branch has moved, re-run Phase 4 on the new HEAD before installing.
 
 2. **Determine structure:** Single SKILL.md, multi-file, or orchestrator with sub-skills.
 
