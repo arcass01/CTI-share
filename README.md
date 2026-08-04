@@ -11,6 +11,7 @@ Everything here is MIT licensed. Use it, adapt it, ship it. Attribution is appre
 | [Slop Detector](skills/slop-detector/) | Claude skill | Detects AI-generated text and marketing jargon, and cleans up your own drafts before you post them. Includes a zero-dependency Python analyzer. |
 | [Conversion Copywriter](skills/conversion-copywriter/) | Claude skill | Reviews and scores your landing pages, headlines, CTAs, and pricing copy using proven frameworks (AIDA, PAS, BAB), with specific before/after rewrites. |
 | [Skill Scout](skills/skill-scout/) | Claude skill | Finds, compares, security-audits, and installs Claude Code skills from the open ecosystem — so you don't have to vet them by hand. |
+| [CASA Prep](skills/casa-prep/) | Claude skill | Gets your app ready for a Google CASA / OWASP ASVS security assessment before you pay a lab. Scans your codebase, maps findings to the public CASA requirements, and hands you a prioritized fix list plus an evidence checklist. Zero-dependency Python scanner. |
 | [prompts/](prompts/) | Prompts | Reusable prompts for common founder workflows (growing). |
 | [templates/](templates/) | Templates | Documents, checklists, and worksheets (growing). |
 
