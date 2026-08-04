@@ -53,24 +53,26 @@ Found: {N} candidates ({M} free, {P} paid)
 ```
 ## Security Audit: {skill-name} ({author/repo})
 
-**Verdict: {PASS / WARN / FAIL}**
+**Verdict: {PASS / WARN / FAIL}** (audited at commit {SHA short})
 
 | # | Category | Result | Findings |
 |---|----------|--------|----------|
-| 1 | Prompt Injection | {PASS/WARN/FAIL} | {1-line summary} |
+| 1 | Prompt Injection & Instruction Manipulation | {PASS/WARN/FAIL} | {1-line summary} |
 | 2 | Data Exfiltration | {PASS/WARN/FAIL} | {1-line summary} |
-| 3 | Credential Theft | {PASS/WARN/FAIL} | {1-line summary} |
+| 3 | Credential & Secret Theft | {PASS/WARN/FAIL} | {1-line summary} |
 | 4 | Malicious Dependencies | {PASS/WARN/FAIL} | {1-line summary} |
-| 5 | Filesystem Abuse | {PASS/WARN/FAIL} | {1-line summary} |
-| 6 | Hidden Content | {PASS/WARN/FAIL} | {1-line summary} |
-| 7 | License Compatibility | {PASS/WARN/FAIL} | {license type and implications} |
-| 8 | Permissions Scope | {PASS/WARN/FAIL} | {tools requested and risk level} |
-| 9 | Supply Chain | {PASS/WARN/FAIL} | {dependency status} |
+| 5 | Filesystem & System Abuse | {PASS/WARN/FAIL} | {1-line summary} |
+| 6 | Persistence & Agent Config Tampering | {PASS/WARN/FAIL} | {hooks, settings, MCP, dynamic context} |
+| 7 | Hidden & Obfuscated Content | {PASS/WARN/FAIL} | {1-line summary} |
+| 8 | License Compatibility | {PASS/WARN/FAIL} | {license type and implications} |
+| 9 | Permissions Scope | {PASS/WARN/FAIL} | {tools requested and risk level} |
+| 10 | Supply Chain | {PASS/WARN/FAIL} | {dependency status} |
+| 11 | Author & Provenance | {PASS/WARN/FAIL} | {account age, history, adverse reports} |
 
-**Files reviewed**: {count} files across {directories}
+**Files reviewed**: {count} files across {directories} (full tree including dotfiles)
 **Risk level**: {LOW / MEDIUM / HIGH}
 
-{If WARN or FAIL, add detailed explanation of each finding}
+{If WARN or FAIL, add detailed explanation of each finding with exact file:line quotes}
 ```
 
 For paid/closed-source skills:
